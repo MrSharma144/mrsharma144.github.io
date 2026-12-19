@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Header } from './components/Header';
 import { Projects } from './components/Projects';
 import { RequestStack } from './components/RequestStack';
 import { Skills } from './components/Skills';
-import { about, contactText, experiences, facts, navItems, profile } from './data/portfolio';
+import { about, contactText, experiences, facts, profile } from './data/portfolio';
 
 /** Marks each `data-reveal` element the first time it scrolls into view. index.css animates it. */
 const useReveal = () => {
@@ -56,16 +57,7 @@ export const Home = () => {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <header className="wrap site-header">
-        <a href="#top">{profile.name}</a>
-        <nav aria-label="Main">
-          {navItems.map(({ href, label }) => (
-            <a key={href} href={href}>
-              {label}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <Header />
 
       <main id="main" tabIndex={-1}>
         <section className="wrap hero">
